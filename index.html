@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com; media-src 'self' blob: https://*.itunes.apple.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://itunes.apple.com https://www.youtube.com https://www.googleapis.com https://api.anthropic.com https://api.open-meteo.com https://geocoding-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10151b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SHIMI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>SHIMI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.500 9.500h17M8 3v4M16 3v4M8.500 14.500l2.500 2.500 4.500-4.500"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zm0 0v13"/></symbol>
+  <symbol id="i-games" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M7 12.500h3M8.500 11v3M15.500 11.500h.01M17.500 13.500h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.500l1.900 5.100 5.100 1.900-5.100 1.900L12 17.500l-1.900-5.100L5 10.500l5.100-1.900zM18.500 16v4M16.500 18h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19.500zM9.500 21v-6h5v6"/></symbol>
+  <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.200v5.600l5-2.800z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.500 12V6.200a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V5.700a1.500 1.500 0 0 1 3 0V12V8.500a1.500 1.500 0 0 1 3 0V15a6.500 6.500 0 0 1-6.500 6.500c-3 0-4.700-1.300-6-3.500L4 13.500a1.500 1.500 0 0 1 2.500-1.600l1 1.300"/></symbol>
+  <symbol id="i-holo" viewBox="0 0 24 24"><path d="M12 3l7.500 4.300v9L12 21l-7.500-4.700v-9zM4.500 7.300L12 11.700l7.500-4.400M12 11.700V21"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20a1 1 0 0 1 1 1v9.500a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.500" r="3.500"/></symbol>
+</svg>
+
+<header><h1 id="title"></h1><div class="row"><button id="timer-pill" class="pill" hidden></button><button id="control" class="tool" aria-pressed="false" aria-label="הפעל שליטה ביד"><svg class="ico"><use href="#i-hand"/></svg></button><button id="open-settings" class="tool" aria-label="הגדרות"><svg class="ico"><use href="#i-settings"/></svg></button></div></header>
+
+<main>
+  <section id="p-home" class="page">
+    <div class="hero">
+      <div class="hud"><div><b id="clock"></b><small id="date"></small></div><div><button id="weather" class="chip"></button><small id="battery" hidden></small></div></div>
+      <button id="talk" aria-label="דבר עם ג'רוויס"><canvas id="orb"></canvas></button>
+      <p id="orb-text" role="status">לחץ על הכדור ודבר</p>
+      <p id="hand-status" role="status"></p>
+      <button id="hand-start" class="btn main"></button>
+    </div>
+    <div id="install" class="panel" hidden></div>
+    <div class="tiles">
+      <button class="tile t-aqua" data-go="hand"><svg class="ico"><use href="#i-hand"/></svg><b>שליטה ביד</b><small dir="ltr">HAND CONTROL</small></button>
+      <button class="tile t-coral" data-go="games"><svg class="ico"><use href="#i-games"/></svg><b>24 משחקים, 5 ב-AR</b><small dir="ltr">GAME CENTER</small></button>
+      <button class="tile t-blue" data-go="chat"><svg class="ico"><use href="#i-chat"/></svg><b>ג'רוויס</b><small dir="ltr">JARVIS AI</small></button>
+      <button class="tile t-amber" data-go="board"><svg class="ico"><use href="#i-board"/></svg><b>לימודים</b><small dir="ltr">SCHOOL CENTER</small></button>
+      <button class="tile t-pink" data-go="songs"><svg class="ico"><use href="#i-music"/></svg><b>שירים ופלייליסטים</b><small dir="ltr">MUSIC CENTER</small></button>
+      <button class="tile t-coral" data-go="media"><svg class="ico"><use href="#i-media"/></svg><b>הקבצים שלי ומצגת</b><small dir="ltr">MEDIA CENTER</small></button>
+      <button class="tile t-aqua" data-go="holo"><svg class="ico"><use href="#i-holo"/></svg><b>הולוגרמה</b><small dir="ltr">HOLOGRAM MODE</small></button>
+      <button class="tile t-blue" data-go="tools"><svg class="ico"><use href="#i-settings"/></svg><b>כלים ומזג אוויר</b><small dir="ltr">TOOLS</small></button>
+    </div>
+    <button id="level" class="panel level" data-go="progress"></button>
+    <div id="home-tasks" class="panel"></div>
+    <div class="row"><button class="btn grow" data-go="learn">שיעורי בית</button><button id="guide" class="btn grow">מדריך מחוות</button></div>
+  </section>
+
+  <section id="p-hand" class="page" hidden>
+    <div class="hero small"><canvas id="orb-hand"></canvas><p id="hand-live" role="status"></p></div>
+    <div id="hand-tools"></div>
+  </section>
+
+  <section id="p-holo" class="page" hidden>
+    <div class="row between"><div id="holo-modes" class="filters"></div></div>
+    <div id="holo-stage" class="game-stage"><canvas id="holo-canvas"></canvas><p id="holo-note" role="status"></p><b id="holo-score" class="score"></b></div>
+    <div class="row between"><p id="holo-hint" class="muted"></p><button id="holo-clear" class="btn small" hidden>נקה</button><button id="holo-flip" class="btn small">מצלמה אחורית</button></div>
+  </section>
+
+  <section id="p-tools" class="page" hidden></section>
+  <section id="p-progress" class="page" hidden></section>
+
+  <section id="p-board" class="page" hidden>
+    <div id="soon"></div>
+    <div class="row between"><button id="week-prev" class="btn small" aria-label="שבוע קודם">הקודם</button><b id="week-name"></b><button id="week-next" class="btn small" aria-label="שבוע הבא">הבא</button></div>
+    <div id="week" class="week"></div>
+    <div class="row"><button id="new-task" class="btn main grow">משימה חדשה</button><button id="from-whatsapp" class="btn grow">מוואטסאפ</button></div>
+    <div id="filters" class="filters"></div>
+    <div id="tasks"></div>
+  </section>
+
+  <section id="p-learn" class="page" hidden>
+    <div class="panel">
+      <h3>עזרה בשיעורי בית</h3>
+      <textarea id="hw-text" maxlength="6000" aria-label="השאלה" placeholder="כתוב את השאלה, או צלם את הדף. למשל: 3x + 5 = 20"></textarea>
+      <div id="hw-photo"></div>
+      <div class="row wrap"><button id="hw-go" class="btn main grow">ענה לי</button><button id="hw-hint" class="btn">רק רמז</button><label class="btn">צלם דף<input id="photo" type="file" accept="image/*" class="unseen"></label><button id="hw-find" class="btn" hidden>מצא בדף משימות ללוח</button></div>
+      <p class="muted">חשבון ומשוואות עם x נפתרים במכשיר. כל השאר, כולל תמונה, נשלח ל-Claude רק אחרי לחיצה. בדוק את התשובה לפני שמגישים.</p>
+      <div id="photo-result"></div>
+    </div>
+    <div class="panel timer">
+      <h3>טיימר למידה</h3>
+      <div id="timer-big" class="timer-big" dir="ltr"></div>
+      <p id="timer-kind" class="muted"></p>
+      <button id="timer-go" class="btn main">התחל</button>
+      <p id="study-total" class="muted"></p>
+      <div id="study-days" class="study-days"></div>
+    </div>
+    <div class="panel">
+      <h3>סיכום חומר</h3>
+      <form id="sum-form"><textarea id="sum-text" maxlength="40000" aria-label="חומר לסיכום" placeholder="הדבק חומר מהמחברת, או כתוב נושא"></textarea><div class="row"><button id="sum-go" class="btn main grow">סכם לי</button></div></form>
+      <div id="sum-result"></div>
+      <div id="notes"></div>
+    </div>
+    <div class="panel">
+      <h3>מבחן תרגול</h3>
+      <div id="quiz-setup"><form id="quiz-form">
+        <textarea id="quiz-topic" maxlength="20000" aria-label="על מה לתרגל" placeholder="נושא, או חומר מהמחברת. למשל: מחזור המים, כיתה ז"></textarea>
+        <div class="row"><button id="quiz-go" class="btn main grow">הכן לי מבחן</button><select id="quiz-count" aria-label="מספר שאלות"><option value="5">5 שאלות</option><option value="8">8 שאלות</option><option value="10">10 שאלות</option></select></div>
+      </form></div>
+      <div id="quiz-room" hidden></div>
+    </div>
+  </section>
+
+  <section id="p-games" class="page" hidden>
+    <div id="game-list" class="games"></div>
+    <div id="game-room" hidden>
+      <div class="row between"><button id="game-back" class="btn small">לכל המשחקים</button><b id="game-name" class="unseen"></b><span id="game-score" class="score" role="status"></span></div>
+      <div id="game-stage" class="game-stage"></div>
+    </div>
+  </section>
+
+  <section id="p-media" class="page" hidden>
+    <div id="media-list">
+      <div class="panel media-card"><svg class="ico"><use href="#i-music"/></svg><div><h3>מוזיקה וסרטונים</h3><p class="muted">קבצים מהמכשיר שלך. נגן, עצור ושנה עוצמה עם היד.</p><label class="btn main">בחר קבצים<input id="pick-media" type="file" accept="audio/*,video/*" multiple class="unseen"></label></div></div>
+      <div class="panel media-card"><svg class="ico"><use href="#i-media"/></svg><div><h3>מצגת</h3><p class="muted">שמור את השקופיות כתמונות, והעבר ביניהן עם היד.</p><label class="btn main">בחר תמונות<input id="pick-slides" type="file" accept="image/*" multiple class="unseen"></label></div></div>
+      <div class="panel media-card"><svg class="ico"><use href="#i-camera"/></svg><div><h3>צילום במחווה</h3><p class="muted">הרם שתי אצבעות והמצלמה הקדמית מצלמת.</p><button id="open-photo" class="btn main">פתח מצלמה</button></div></div>
+    </div>
+    <div id="media-room" hidden>
+      <div class="row between"><button id="media-back" class="btn small">חזרה</button><b id="media-name"></b></div>
+      <div id="media-stage" class="game-stage"></div>
+      <div id="media-bar"></div>
+      <p id="media-hint" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="p-songs" class="page" hidden></section>
+
+  <section id="p-chat" class="page chat-page" hidden>
+    <canvas id="orb-chat"></canvas>
+    <div class="row"><button id="memory" class="btn small">מה אתה זוכר</button><button id="chat-reset" class="btn small">שיחה חדשה</button></div>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="chat-form" class="composer"><input id="chat-input" maxlength="4000" autocomplete="off" enterkeyhint="send" aria-label="הודעה לעוזר" placeholder="מה לעשות?"><button type="button" id="mic" class="btn icon" aria-pressed="false" aria-label="דבר"><svg class="ico"><use href="#i-mic"/></svg></button><button class="btn main">שלח</button></form>
+  </section>
+
+  <section id="p-settings" class="page" hidden></section>
+</main>
+
+<nav>
+  <button data-page="home"><svg class="ico"><use href="#i-home"/></svg>בית</button>
+  <button data-page="board"><svg class="ico"><use href="#i-board"/></svg>לוח</button>
+  <button data-page="learn"><svg class="ico"><use href="#i-learn"/></svg>לימוד</button>
+  <button data-page="games"><svg class="ico"><use href="#i-games"/></svg>משחקים</button>
+  <button data-page="media"><svg class="ico"><use href="#i-media"/></svg>מדיה</button>
+  <button data-page="chat"><svg class="ico"><use href="#i-chat"/></svg>עוזר</button>
+</nav>
+
+<div id="cam-box" hidden><video id="cam" playsinline muted></video><canvas id="bones"></canvas></div>
+<div id="quick" role="dialog" aria-label="תפריט מהיר" hidden></div>
+<div id="pointer" hidden></div>
+<div id="toasts" role="status"></div>
+<dialog id="dialog"></dialog>
+<script src="core.js"></script>
+<script src="extract.js"></script>
+<script src="hand.js"></script>
+<script src="arcade.js"></script>
+<script src="arcade2.js"></script>
+<script src="ar.js"></script>
+<script src="games.js"></script>
+<script src="progress.js"></script>
+<script src="holo.js"></script>
+<script src="claude.js"></script>
+<script src="learn.js"></script>
+<script src="media.js"></script>
+<script src="tools.js"></script>
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
